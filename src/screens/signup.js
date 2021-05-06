@@ -20,7 +20,6 @@ export default function Signup({ navigation }) {
     const imagePicker = () => {
         setloading(true)
         launchImageLibrary({ quality: 0.5 }, (fileobj) => {
-            console.log(fileobj)
             if (fileobj.didCancel) {
                 setloading(false)
                 return
@@ -79,6 +78,7 @@ export default function Signup({ navigation }) {
                         />
                         <TextInput
                             label="Password"
+                            error={password.length < 6 ? true : false}
                             value={password}
                             onChangeText={(text) => setpassword(text)}
                             secureTextEntry
@@ -151,7 +151,6 @@ const styles = StyleSheet.create({
         height: "60%",
         paddingHorizontal: 30,
         justifyContent: "space-evenly",
-        backgroundColor: "#ffff"
     },
     btn: {
         alignSelf: "center"

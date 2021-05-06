@@ -28,9 +28,7 @@ const theme = {
   colors: {
     ...DefaultTheme.colors,
     primary: '#892cdc',
-    // background: "#333",
     placeholder: "#727272",
-    // text: "#ffff"
   },
 };
 
@@ -40,18 +38,20 @@ const Navigation = () => {
   const [user, setUser] = useState("")
   const [avatar, setAvatar] = useState(null)
   const [profile, setProfile] = useState('')
-  const getProfilePic = async (uid) => {
-    const querySnap = await firestore().collection('user').doc(uid).get()
-    const me = querySnap.data()
-    setProfile(me)
-    setAvatar(me.pic)
-  }
+
   useEffect(() => {
     const unregister = auth().onAuthStateChanged(userExist => {
       if (userExist) {
         setUser(userExist);
         firestore().collection('user').doc(userExist.uid).update({ status: "online" })
-        getProfilePic(userExist.uid);
+        firestore().collection('user').doc(userExist.uid).onSnapshot(
+          (querySnap) => {
+            const me = querySnap.data()
+            setProfile(me)
+            setAvatar(me.pic)
+          },
+          (error) => console.log(error)
+        )
       } else {
         setUser("")
       }

@@ -71,7 +71,6 @@ const styles = StyleSheet.create({
         height: "60%",
         paddingHorizontal: 30,
         justifyContent: "space-evenly",
-        backgroundColor: "#ffff"
     },
     btn2: {
         marginHorizontal: 90,
