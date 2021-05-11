@@ -1,13 +1,13 @@
 import React, { useState } from 'react'
-import { View, Text, Image, StyleSheet, KeyboardAvoidingView, TouchableOpacity } from 'react-native'
+import { View, Text, Image, Dimensions, StyleSheet, KeyboardAvoidingView, TouchableOpacity } from 'react-native'
 import { TextInput, Button, FAB, ActivityIndicator } from 'react-native-paper'
-import { mainStyle } from '../styles'
 import { launchImageLibrary } from 'react-native-image-picker'
 import Icon from 'react-native-vector-icons/Entypo'
-import Antd from 'react-native-vector-icons/AntDesign'
 import storage from '@react-native-firebase/storage'
 import auth from '@react-native-firebase/auth'
 import firestore from '@react-native-firebase/firestore'
+
+const window = Dimensions.get("window").height;
 
 export default function Signup({ navigation }) {
     const [email, setemail] = useState('')
@@ -16,6 +16,7 @@ export default function Signup({ navigation }) {
     const [image, setimage] = useState('https://icon-library.com/images/default-profile-icon/default-profile-icon-6.jpg')
     const [loading, setloading] = useState(false)
     const [next, setnext] = useState(false)
+    const [pass, setPass] = useState(false)
 
     const imagePicker = () => {
         setloading(true)
@@ -63,7 +64,7 @@ export default function Signup({ navigation }) {
         }
     }
     return (
-        <KeyboardAvoidingView behavior="position" style={{ height: "100%" }}>
+        <KeyboardAvoidingView behavior="position" style={{ height: window }}>
             {!next ?
                 <>
                     <View style={styles.box1}>
@@ -78,8 +79,9 @@ export default function Signup({ navigation }) {
                         />
                         <TextInput
                             label="Password"
-                            error={password.length < 6 ? true : false}
+                            error={(password.length < 6 && pass) ? true : false}
                             value={password}
+                            onFocus={() => setPass(true)}
                             onChangeText={(text) => setpassword(text)}
                             secureTextEntry
                             mode="outlined"
@@ -128,14 +130,14 @@ const styles = StyleSheet.create({
         width: 200,
         height: 200,
         marginTop: 10,
-        transform: [{ scaleX: 0.7 }],
+        transform: [{ scaleX: 0.67 }],
     },
     img2: {
         width: 150,
         height: 150,
         marginTop: "20%",
         borderRadius: 75,
-        transform: [{ scaleX: 0.7 }],
+        transform: [{ scaleX: 0.67 }],
     },
     box1: {
         height: "40%",

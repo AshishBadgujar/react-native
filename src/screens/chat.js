@@ -7,7 +7,7 @@ import firestore from '@react-native-firebase/firestore'
 export default function Chat({ user, route, avatar }) {
     const [messages, setMessages] = useState([]);
     const { uid } = route.params;
-
+    const chatColor = "#52057b"
     const getAllMessages = async () => {
         const docid = uid > user.uid ? `${user.uid}-${uid}` : `${uid}-${user.uid}`
         const querySnap = await firestore().collection('chatrooms')
@@ -71,7 +71,7 @@ export default function Chat({ user, route, avatar }) {
                         {...props}
                         wrapperStyle={{
                             right: {
-                                backgroundColor: "#333",
+                                backgroundColor: chatColor,
                             },
                             left: {
                                 backgroundColor: "#3e3e3e",
@@ -88,8 +88,10 @@ export default function Chat({ user, route, avatar }) {
                     return <InputToolbar {...props}
                         textInputStyle={{ color: "#ffff" }}
                         containerStyle={{
-                            borderTopColor: "#892cdc",
-                            backgroundColor: "#242424"
+                            borderTopColor: "#333",
+                            backgroundColor: "#333",
+                            borderRadius: 20,
+                            marginBottom: 2
                         }} />
                 }}
             />

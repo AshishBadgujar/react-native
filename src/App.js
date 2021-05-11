@@ -1,13 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import {
   Image,
-  SafeAreaView,
-  ScrollView,
   StatusBar,
-  StyleSheet,
   Text,
   TouchableOpacity,
-  useColorScheme,
   View,
 } from 'react-native';
 import { DefaultTheme, Provider as PaperProvider, DarkTheme } from 'react-native-paper';
@@ -62,7 +58,17 @@ const Navigation = () => {
   }, [])
   return (
     <NavigationContainer>
-      <Stack.Navigator>
+      <Stack.Navigator
+        screenOptions={{
+          headerStyle: {
+            borderBottomWidth: 0.3,
+            borderBottomColor: "#4a4a4a",
+            backgroundColor: "#242424",
+            elevation: 0,
+          },
+          headerTintColor: "#892cdc"
+        }}
+      >
         {user ?
           <>
             <Stack.Screen name="home" options={({ navigation }) => ({
@@ -78,24 +84,18 @@ const Navigation = () => {
               headerTitleStyle: {
                 color: "#892cdc",
               },
-              headerStyle: {
-                backgroundColor: "#242424",
-                elevation: 1,
-              },
             })} >
               {props => <Home {...props} user={user} />}
             </Stack.Screen>
             <Stack.Screen name="chat" options={({ route }) => ({
-              title: <View><Text style={{ color: '#ffff', fontSize: 18 }}>{route.params.name}</Text><Text style={{ color: '#bc6ff1' }}>{route.params.status}</Text></View>,
-              headerStyle: {
-                backgroundColor: "#242424",
-                elevation: 1,
-              },
-              headerTintColor: "#892cdc"
+              headerTitle: () =>
+                <View>
+                  <Text style={{ color: '#ffff', fontSize: 18 }}>{route.params.name}</Text>
+                  <Text style={{ color: '#bc6ff1', fontSize: 11 }}>{(route.params.status != "online") ? route.params.status : route.params.status}</Text>
+                </View>,
             })} >
               {props => <Chat {...props} user={user} avatar={avatar} />}
             </Stack.Screen>
-
             <Stack.Screen name="account" options={{
               title: "Account",
               headerTitleStyle: {
@@ -104,7 +104,6 @@ const Navigation = () => {
               headerStyle: {
                 backgroundColor: "#242424",
               },
-              headerTintColor: "#892cdc"
             }} >
               {props => <Account {...props} profile={profile} />}
             </Stack.Screen>

@@ -11,8 +11,8 @@ export default function Account({ profile }) {
     const [loading, setloading] = useState(false)
     const [image, setimage] = useState(profile.pic)
     const imagePicker = () => {
-        setloading(true)
         launchImageLibrary({ quality: 0.5 }, (fileobj) => {
+            setloading(true)
             if (fileobj.didCancel) {
                 setloading(false)
                 return
@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
         height: 170,
         borderRadius: 85,
         marginTop: 20,
-        transform: [{ scaleX: 0.7 }],
+        transform: [{ scaleX: 0.67 }],
 
     },
     text: {
@@ -153,12 +153,11 @@ const styles = StyleSheet.create({
         height: "60%",
         paddingHorizontal: 30,
         justifyContent: "space-evenly",
-        alignItems: "center",
     },
     fab: {
         position: 'absolute',
-        right: "33%",
-        bottom: "20%",
+        right: "35%",
+        bottom: "22%",
         backgroundColor: "#892cdc",
         transform: [{ scaleX: 0.7 }],
     },
