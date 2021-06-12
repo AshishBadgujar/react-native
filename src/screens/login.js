@@ -75,5 +75,5 @@ const styles = StyleSheet.create({
     },
     btn2: {
         marginHorizontal: 90,
-    }
+    },
 })

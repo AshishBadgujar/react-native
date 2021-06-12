@@ -42,9 +42,11 @@ const Navigation = () => {
         firestore().collection('user').doc(userExist.uid).update({ status: "online" })
         firestore().collection('user').doc(userExist.uid).onSnapshot(
           (querySnap) => {
-            const me = querySnap.data()
-            setProfile(me)
-            setAvatar(me.pic)
+            if (querySnap.exists) {
+              const me = querySnap.data()
+              setProfile(me || {})
+              setAvatar(me.pic || '')
+            }
           },
           (error) => console.log(error)
         )
@@ -87,13 +89,7 @@ const Navigation = () => {
             })} >
               {props => <Home {...props} user={user} />}
             </Stack.Screen>
-            <Stack.Screen name="chat" options={({ route }) => ({
-              headerTitle: () =>
-                <View>
-                  <Text style={{ color: '#ffff', fontSize: 18 }}>{route.params.name}</Text>
-                  <Text style={{ color: '#bc6ff1', fontSize: 11 }}>{(route.params.status != "online") ? route.params.status : route.params.status}</Text>
-                </View>,
-            })} >
+            <Stack.Screen name="chat" options={{ headerShown: false }} >
               {props => <Chat {...props} user={user} avatar={avatar} />}
             </Stack.Screen>
             <Stack.Screen name="account" options={{

@@ -13,6 +13,7 @@ export default function Home({ user, navigation }) {
         const allUsers = querySnap.docs.map(item => item.data())
         setUsers(allUsers)
     }
+
     useEffect(() => {
         getUsers()
         return () => {

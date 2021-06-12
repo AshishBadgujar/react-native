@@ -7,11 +7,11 @@ import firestore from '@react-native-firebase/firestore';
 import storage from '@react-native-firebase/storage'
 import auth from '@react-native-firebase/auth';
 
-export default function Account({ profile }) {
+export default function Account({ profile, navigation }) {
     const [loading, setloading] = useState(false)
     const [image, setimage] = useState(profile.pic)
     const imagePicker = () => {
-        launchImageLibrary({ quality: 0.5 }, (fileobj) => {
+        launchImageLibrary({ quality: 0.3 }, (fileobj) => {
             setloading(true)
             if (fileobj.didCancel) {
                 setloading(false)
@@ -40,42 +40,21 @@ export default function Account({ profile }) {
     }
     const handleLogout = () => {
         firestore().collection('user').doc(profile.uid)
-            .update({ status: new Date().toString() })
+            .update({ status: new Date })
             .then(() => {
                 auth().signOut()
             })
     }
-    // const deleteAccount = () => {
-    //     Alert.alert(
-    //         "Warning!",
-    //         "Are you sure you want to delete your account ?",
-    //         [
-    //             {
-    //                 text: "Cancel",
-    //                 onPress: () => { return },
-    //                 style: "cancel"
-    //             },
-    //             {
-    //                 text: "YES", onPress: () => {
-    //                     firestore().collection('user').doc(profile.uid)
-    //                         .update({ status: new Date().toString() })
-    //                         .then(() => {
-    //                             auth().currentUser.delete()
-    //                                 .then(function () {
-    //                                     // auth().signOut()
-    //                                     firestore().collection('user').doc(profile.uid).delete().then(() => {
-    //                                         console.log("user deleted")
-    //                                     })
-    //                                 }, function (error) {
-    //                                     console.log(error)
-    //                                     Alert.alert('Deletion Failed!', 'Please login and try again.')
-    //                                 });
-    //                         })
-    //                 }
-    //             }
-    //         ]
-    //     );
-    // }
+    const deleteAccount = () => {
+        firestore().collection('user').doc(profile.uid).delete()
+            .then(() => {
+                auth().currentUser.delete().then(function () {
+                    console.log('delete successful?')
+                }).catch(function (error) {
+                    console.error({ error })
+                })
+            })
+    }
     return (
         <View>
             <View style={styles.box1}>
@@ -98,16 +77,29 @@ export default function Account({ profile }) {
                         {profile.email}
                     </Text>
                 </View>
+                <TouchableOpacity style={{ flexDirection: "row", alignItems: "center" }} onPress={() => {
+                    Alert.alert(
+                        "Warning",
+                        "Are you sure you want to delete your account ?",
+                        [
+                            {
+                                text: "Cancel",
+                                onPress: () => { },
+                                style: "cancel"
+                            },
+                            {
+                                text: "YES", onPress: () => deleteAccount()
+                            }
+                        ]
+                    );
+                }}>
+                    <Antd name="delete" size={30} color="red" />
+                    <Text style={{ color: "red", marginLeft: 10 }}>Delete Account</Text>
+                </TouchableOpacity>
                 {loading ?
                     <ActivityIndicator animating={true} />
                     :
-                    <>
-                        <Button style={styles.btn2} mode="outlined" onPress={() => handleLogout()}>logout</Button>
-                        {/* <TouchableOpacity style={{ flexDirection: "row", alignItems: "center" }} onPress={() => deleteAccount()}>
-                            <Antd name="delete" size={30} color="red" />
-                            <Text style={{ color: "red", marginLeft: 10 }}>Account</Text>
-                        </TouchableOpacity> */}
-                    </>
+                    <Button style={styles.btn2} mode="outlined" onPress={() => handleLogout()}>logout</Button>
                 }
             </View>
         </View>
@@ -121,7 +113,8 @@ const styles = StyleSheet.create({
         borderRadius: 85,
         marginTop: 20,
         transform: [{ scaleX: 0.67 }],
-
+        borderWidth: 2,
+        borderColor: "#892cdc"
     },
     text: {
         fontSize: 18,

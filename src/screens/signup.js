@@ -20,7 +20,7 @@ export default function Signup({ navigation }) {
 
     const imagePicker = () => {
         setloading(true)
-        launchImageLibrary({ quality: 0.5 }, (fileobj) => {
+        launchImageLibrary({ quality: 0.3 }, (fileobj) => {
             if (fileobj.didCancel) {
                 setloading(false)
                 return
