@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "210518427084",
+    "project_id": "signalclone-61928",
+    "storage_bucket": "signalclone-61928.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:210518427084:android:799ba3f8471b590aa2c969",
+        "android_client_info": {
+          "package_name": "com.signal"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "210518427084-fndkvrk84k2ojuiad19020vdnk3tqa9k.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAqxrysp2QSacCKViwa2EfPsboeIaaA9O8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "210518427084-fndkvrk84k2ojuiad19020vdnk3tqa9k.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
